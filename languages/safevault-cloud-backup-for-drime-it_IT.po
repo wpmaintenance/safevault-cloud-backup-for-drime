@@ -1,0 +1,664 @@
+# it_IT translation for SafeVault Cloud Backup for Drime 1.0.0
+msgid ""
+msgstr ""
+"Project-Id-Version: SafeVault Cloud Backup for Drime 1.0.0\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: safevault-cloud-backup-for-drime\n"
+
+msgid "(No folders found)"
+msgstr "(Nessuna cartella trovata)"
+
+msgid "-- Select an existing folder --"
+msgstr "-- Seleziona una cartella esistente --"
+
+msgid "1-Click Restore"
+msgstr "Ripristino 1-Click"
+
+msgid "Actions"
+msgstr "Azioni"
+
+msgid "Active"
+msgstr "Attivo"
+
+msgid "Added %d files to archive."
+msgstr "Aggiunti %d file all'archivio."
+
+msgid "Adding files to archive..."
+msgstr "Aggiunta dei file all'archivio..."
+
+msgid "Another backup is already in progress (started %s). Skipping cycle to protect server resources."
+msgstr "Un altro backup è già in corso (avviato %s). Ciclo saltato per proteggere il server."
+
+msgid "Archive Name"
+msgstr "Nome Archivio"
+
+msgid "Archive created successfully (%s)"
+msgstr "Archivio creato con successo (%s)"
+
+msgid "Archive decrypted successfully."
+msgstr "Archivio decifrato con successo."
+
+msgid "Archive downloaded successfully (%s)."
+msgstr "Archivio scaricato con successo (%s)."
+
+msgid "Archive encrypted successfully."
+msgstr "Archivio cifrato con successo."
+
+msgid "Are you sure you want to permanently delete this backup from Drime.cloud and local history?"
+msgstr "Sei sicuro di voler eliminare definitivamente questo backup da Drime.cloud e dalla cronologia locale?"
+
+msgid "Auto (Follow WordPress Language)"
+msgstr "Auto (Usa lingua di WordPress)"
+
+msgid "Automated (Cron)"
+msgstr "Automatico (Cron)"
+
+msgid "Automated Backup & Cron Diagnostics Center"
+msgstr "Centro Diagnostica & Verifica Backup Automatico (Cron)"
+
+msgid "Automatically rotates old backups in cloud storage (max %d)."
+msgstr "Ruota automaticamente i vecchi backup nel cloud (max %d)."
+
+msgid "Awaiting first backup"
+msgstr "In attesa del primo backup"
+
+msgid "Backup Content & Encryption"
+msgstr "Contenuto Backup & Cifratura"
+
+msgid "Backup Schedule"
+msgstr "Pianificazione Backup"
+
+msgid "Backup archive passed dry-run verification! Structure and integrity are valid."
+msgstr "L'archivio ha superato il test in sandbox! Struttura e integrità valide."
+
+msgid "Backup file not found."
+msgstr "File di backup non trovato."
+
+msgid "Backup finished successfully! All tasks completed."
+msgstr "Backup completato con successo! Tutte le attività terminate."
+
+msgid "Backup in progress, please wait..."
+msgstr "Backup in corso, attendere prego..."
+
+msgid "Backup removed from cloud storage and local history."
+msgstr "Backup rimosso dallo storage cloud e dalla cronologia locale."
+
+msgid "Backups & Restore"
+msgstr "Backup & Ripristino"
+
+msgid "Blocked unsafe ZIP entry (path traversal): %s"
+msgstr "Voce ZIP bloccata (path traversal): %s"
+
+msgid "Book Configuration Service on Payhip"
+msgstr "Prenota il Servizio di Configurazione su Payhip"
+
+msgid "Browse Folders"
+msgstr "Sfoglia Cartelle"
+
+msgid "Check Cloud Files Presence"
+msgstr "Verifica Presenza File Cloud"
+
+msgid "Clean Missing Files"
+msgstr "Pulisci File Mancanti"
+
+msgid "Cleaning missing records..."
+msgstr "Pulizia record mancanti in corso..."
+
+msgid "Cleanup completed: %d missing record(s) removed."
+msgstr "Pulizia completata: rimossi %d record mancanti."
+
+msgid "Cloud Backups"
+msgstr "Backup nel Cloud"
+
+msgid "Cloud Status"
+msgstr "Stato Cloud"
+
+msgid "Communication error with WordPress server."
+msgstr "Errore di comunicazione con il server WordPress."
+
+msgid "Connecting Drime.cloud External Storage"
+msgstr "Collegamento Storage Esterno Drime.cloud"
+
+msgid "Connection to Drime.cloud verified successfully!"
+msgstr "Connessione a Drime.cloud verificata con successo!"
+
+msgid "Core Backup & Encryption ready"
+msgstr "Backup Core e cifratura pronti"
+
+msgid "Corrupted chunk metadata in encrypted file."
+msgstr "Metadati chunk corrotti nel file cifrato."
+
+msgid "Countdown:"
+msgstr "Conto alla rovescia:"
+
+msgid "Create an instant site snapshot (database + files) and upload it securely to Drime.cloud."
+msgstr "Crea uno snapshot istantaneo del sito (database + file) e caricalo su Drime.cloud."
+
+msgid "Daily (Once a day)"
+msgstr "Giornaliero (Una volta al giorno)"
+
+msgid "Daily (SafeVault)"
+msgstr "Giornaliero (SafeVault)"
+
+msgid "Daily / Weekly Run Time"
+msgstr "Orario Esecuzione Giornaliero / Settimanale"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Database SQL Dump"
+msgstr "Dump SQL Database"
+
+msgid "Database included (%s)"
+msgstr "Database incluso (%s)"
+
+msgid "Database restored successfully."
+msgstr "Database ripristinato con successo."
+
+msgid "Date & Time"
+msgstr "Data e Ora"
+
+msgid "Decrypting archive..."
+msgstr "Decifratura dell'archivio in corso..."
+
+msgid "Decryption failed: Incorrect password or data has been tampered with."
+msgstr "Decifratura fallita: password errata o dati manomessi."
+
+msgid "Decryption password (if encrypted with AES-256-GCM)"
+msgstr "Password di decifratura (se cifrato con AES-256-GCM)"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Deleted from cloud"
+msgstr "Eliminato dal cloud"
+
+msgid "Deleting..."
+msgstr "Eliminazione in corso..."
+
+msgid "Destination Folder"
+msgstr "Cartella di Destinazione"
+
+msgid "Destination:"
+msgstr "Destinazione:"
+
+msgid "Destination: Root Directory"
+msgstr "Destinazione: Cartella Principale (Root)"
+
+msgid "Disabled"
+msgstr "Disabilitato"
+
+msgid "Disabled / Manual Only"
+msgstr "Disabilitato / Solo Manuale"
+
+msgid "Done-For-You Setup & Hosting Cron Service"
+msgstr "Servizio di Configurazione Completa e Cron Server"
+
+msgid "Download failed with HTTP %d."
+msgstr "Download fallito con HTTP %d."
+
+msgid "Downloading archive from Drime.cloud..."
+msgstr "Download archivio da Drime.cloud..."
+
+msgid "Drime API Endpoint"
+msgstr "Endpoint API Drime"
+
+msgid "Drime API error (%1$d): %2$s"
+msgstr "Errore API Drime (%1$d): %2$s"
+
+msgid "Drime upload error (%1$d): %2$s"
+msgstr "Errore upload Drime (%1$d): %2$s"
+
+msgid "Drime.cloud API Token"
+msgstr "Token API Drime.cloud"
+
+msgid "Drime.cloud API token is not configured."
+msgstr "Token API Drime.cloud non configurato."
+
+msgid "Drime.cloud Guide"
+msgstr "Guida Drime.cloud"
+
+msgid "Dumping database tables..."
+msgstr "Dump delle tabelle del database in corso..."
+
+msgid "ERROR decrypting archive: %s"
+msgstr "ERRORE durante la decifratura dell'archivio: %s"
+
+msgid "ERROR downloading backup: %s"
+msgstr "ERRORE durante il download del backup: %s"
+
+msgid "ERROR during upload: %s"
+msgstr "ERRORE durante il caricamento: %s"
+
+msgid "ERROR encrypting archive: %s"
+msgstr "ERRORE durante la cifratura dell'archivio: %s"
+
+msgid "ERROR opening ZIP archive (code %d)."
+msgstr "ERRORE apertura archivio ZIP (codice %d)."
+
+msgid "ERROR restoring database."
+msgstr "ERRORE durante il ripristino del database."
+
+msgid "ERROR: Could not create ZIP archive."
+msgstr "ERRORE: Impossibile creare l'archivio ZIP."
+
+msgid "ERROR: Decryption password required but not provided."
+msgstr "ERRORE: Password di decifratura richiesta ma non fornita."
+
+msgid "ERROR: Downloaded archive is empty (0 bytes)."
+msgstr "ERRORE: L'archivio scaricato è vuoto (0 byte)."
+
+msgid "ERROR: Failed to finalize ZIP archive."
+msgstr "ERRORE: Impossibile finalizzare l'archivio ZIP."
+
+msgid "ERROR: PHP ZipArchive extension is required."
+msgstr "ERRORE: L'estensione PHP ZipArchive è richiesta."
+
+msgid "ERROR: Unable to create temporary directory."
+msgstr "ERRORE: Impossibile creare la directory temporanea."
+
+msgid "ERROR: Uploaded backup file not found."
+msgstr "ERRORE: File di backup caricato non trovato."
+
+msgid "Empty file ID."
+msgstr "ID file vuoto."
+
+msgid "Enable Zero-Knowledge AES-256-GCM Encryption"
+msgstr "Abilita Crittografia Zero-Knowledge AES-256-GCM"
+
+msgid "Encrypted"
+msgstr "Crittografato"
+
+msgid "Encrypted file not found."
+msgstr "File cifrato non trovato."
+
+msgid "Encrypting archive with AES-256-GCM..."
+msgstr "Cifratura archivio con AES-256-GCM..."
+
+msgid "Encryption Password"
+msgstr "Password di Crittografia"
+
+msgid "Encryption failed during chunk processing."
+msgstr "Cifratura fallita durante l'elaborazione del blocco."
+
+msgid "Encryption:"
+msgstr "Cifratura:"
+
+msgid "Error in last cron run:"
+msgstr "Errore nell'ultimo cron:"
+
+msgid "Extracting archive safely..."
+msgstr "Estrazione sicura dell'archivio..."
+
+msgid "FOR DRIME.CLOUD"
+msgstr "PER DRIME.CLOUD"
+
+msgid "Failed to download backup archive from Drime.cloud."
+msgstr "Impossibile scaricare il backup da Drime.cloud."
+
+msgid "Failed to open ZIP archive. File may be corrupted."
+msgstr "Impossibile aprire l'archivio ZIP. Il file potrebbe essere danneggiato."
+
+msgid "Failed to read file for upload."
+msgstr "Impossibile leggere il file per l'upload."
+
+msgid "File does not exist for upload."
+msgstr "Il file non esiste per l'upload."
+
+msgid "File upload failed."
+msgstr "Caricamento file non riuscito."
+
+msgid "Finalizing ZIP archive on disk..."
+msgstr "Finalizzazione archivio ZIP su disco..."
+
+msgid "Folder created but could not retrieve its ID."
+msgstr "Cartella creata ma impossibile recuperare il suo ID."
+
+msgid "Frequency: %s"
+msgstr "Frequenza: %s"
+
+msgid "Full connection of your Drime.cloud API key and dedicated remote folder."
+msgstr "Collegamento completo della tua API key Drime.cloud e della cartella remota dedicata."
+
+msgid "Generate an API key in Drime.cloud Settings -> Developers. Need an account? %s"
+msgstr "Genera una chiave API su Drime.cloud Impostazioni -> Sviluppatori. Serve un account? %s"
+
+msgid "HTTP %d redirect without Location header."
+msgstr "Reindirizzamento HTTP %d senza intestazione Location."
+
+msgid "Initial encrypted full backup test and sandbox integrity verification check."
+msgstr "Test completo del primo backup cifrato e verifica dell'integrità in sandbox."
+
+msgid "Insufficient permissions."
+msgstr "Permessi insufficienti."
+
+msgid "Interface Language"
+msgstr "Lingua Interfaccia"
+
+msgid "Invalid encrypted file format."
+msgstr "Formato file cifrato non valido."
+
+msgid "Invalid entry response."
+msgstr "Risposta voce non valida."
+
+msgid "Invalid uploaded file."
+msgstr "File caricato non valido."
+
+msgid "Last Completed Automated Cron"
+msgstr "Ultimo Cron Automatico Completato"
+
+msgid "Last verified: %s"
+msgstr "Ultima verifica: %s"
+
+msgid "Latest Snapshot"
+msgstr "Ultimo Snapshot"
+
+msgid "Loading..."
+msgstr "Caricamento..."
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Missing"
+msgstr "Mancante"
+
+msgid "Missing backup identifier."
+msgstr "Identificativo del backup mancante."
+
+msgid "Missing manifest.json inside archive."
+msgstr "manifest.json mancante all'interno dell'archivio."
+
+msgid "Never transmitted externally. Encrypted archives cannot be restored without this password."
+msgstr "Mai trasmessa all'esterno. Gli archivi cifrati non possono essere ripristinati senza questa password."
+
+msgid "Next Scheduled Run"
+msgstr "Prossimo Backup Programmato"
+
+msgid "No automated cron runs completed yet."
+msgstr "Nessuna esecuzione automatica completata finora."
+
+msgid "No backups recorded yet. Run your first backup from the Dashboard."
+msgstr "Nessun backup registrato. Avvia il primo backup dalla Dashboard."
+
+msgid "No file was uploaded."
+msgstr "Nessun file caricato."
+
+msgid "No log entries recorded yet."
+msgstr "Nessuna voce di log registrata."
+
+msgid "No recent backups"
+msgstr "Nessun backup recente"
+
+msgid "Not scheduled"
+msgstr "Non programmato"
+
+msgid "Only .zip or .enc backup archives are allowed."
+msgstr "Sono consentiti solo archivi .zip o .enc."
+
+msgid "Open Drime.cloud"
+msgstr "Apri Drime.cloud"
+
+msgid "Open Settings -> Developers in your Drime dashboard and generate a personal API token."
+msgstr "Apri Impostazioni -> Sviluppatori nella tua dashboard Drime e genera un token API personale."
+
+msgid "Operation failed"
+msgstr "Operazione non riuscita"
+
+msgid "Order Event (CDC)"
+msgstr "Evento Ordine (CDC)"
+
+msgid "PHP Version Incompatible"
+msgstr "Versione PHP Non Compatibile"
+
+msgid "Paste the token into SafeVault Settings, specify a destination folder (optional), and save."
+msgstr "Incolla il token nelle Impostazioni di SafeVault, indica una cartella (opzionale) e salva."
+
+msgid "Please select a .zip or .enc backup archive."
+msgstr "Seleziona un archivio di backup .zip o .enc."
+
+msgid "Plugin Configuration"
+msgstr "Configurazione Plugin"
+
+msgid "Present"
+msgstr "Presente"
+
+msgid "Protection Status"
+msgstr "Stato Protezione"
+
+msgid "Quick Operations & Instant Backup"
+msgstr "Operazioni Rapide & Backup Immediato"
+
+msgid "Recommended Hosting Cron Command"
+msgstr "Comando Cron Hosting Consigliato"
+
+msgid "Register on Drime.cloud"
+msgstr "Registrati su Drime.cloud"
+
+msgid "Remove all backup records from local history that are no longer present in Drime.cloud?"
+msgstr "Rimuovere tutti i record locali dei backup non più presenti su Drime.cloud?"
+
+msgid "Resolved Folder ID: %s"
+msgstr "ID Cartella risolto: %s"
+
+msgid "Restore completed successfully! Your website is live."
+msgstr "Ripristino completato! Il sito è online."
+
+msgid "Restoring WordPress core and content files..."
+msgstr "Ripristino dei file core e dei contenuti di WordPress in corso..."
+
+msgid "Restoring database tables..."
+msgstr "Ripristino delle tabelle del database in corso..."
+
+msgid "Restoring site from backup, please do not close this tab..."
+msgstr "Ripristino del sito in corso, non chiudere questa scheda..."
+
+msgid "Retention Limit (Max Backups)"
+msgstr "Limite Conservazione (Max Backup)"
+
+msgid "Root Directory"
+msgstr "Cartella Principale"
+
+msgid "Root Directory (/)"
+msgstr "Cartella Principale (/)"
+
+msgid "Run Backup Now"
+msgstr "Esegui Backup Adesso"
+
+msgid "Running sandbox integrity test..."
+msgstr "Verifica integrità in sandbox in corso..."
+
+msgid "Running scheduled cron backup..."
+msgstr "Esecuzione backup automatico (cron) in corso..."
+
+msgid "Runs the exact scheduled backup pipeline immediately and updates diagnostics."
+msgstr "Esegue subito la routine di backup automatica e aggiorna la diagnostica."
+
+msgid "SafeVault Backup"
+msgstr "SafeVault Backup"
+
+msgid "SafeVault Cloud Backup"
+msgstr "SafeVault Cloud Backup"
+
+msgid "SafeVault Cloud Backup already includes all core backup, AES-256-GCM encryption, and 1-click restore features for free. If you prefer a technician to configure everything for you safely, you can book our optional one-time setup service."
+msgstr "SafeVault Cloud Backup include già gratuitamente tutte le funzioni principali di backup, cifratura AES-256-GCM e ripristino in 1 clic. Se preferisci che un tecnico configuri tutto in sicurezza al posto tuo, puoi prenotare il nostro servizio opzionale una tantum."
+
+msgid "SafeVault Cloud Backup is developed independently by WpMaintenance and uses your own Drime.cloud account as remote backup destination."
+msgstr "SafeVault Cloud Backup è sviluppato da WpMaintenance in modo indipendente e usa il tuo account Drime.cloud come destinazione remota."
+
+msgid "SafeVault Cloud Backup requires PHP 8.0 or higher."
+msgstr "SafeVault Cloud Backup richiede PHP 8.0 o superiore."
+
+msgid "Sandbox Integrity Test"
+msgstr "Test Integrità Sandbox"
+
+msgid "Server Cron Activity Log"
+msgstr "Log Attività Cron Server"
+
+msgid "Server Cron Mode (DISABLE_WP_CRON)"
+msgstr "Modalità Cron Server (DISABLE_WP_CRON)"
+
+msgid "Server returned HTML instead of backup archive."
+msgstr "Il server ha restituito HTML anziché un archivio di backup."
+
+msgid "Server-level Cron job setup on your hosting panel so scheduled backups run reliably on time."
+msgstr "Configurazione del Cron Job lato server sul tuo pannello hosting per eseguire i backup puntualmente."
+
+msgid "Set your hosting cron every 5–15 minutes (*/5 * * * *) so WordPress runs queued jobs right on time."
+msgstr "Imposta il cron dell'hosting ogni 5–15 minuti (*/5 * * * *) affinché WordPress avvii i backup puntualmente."
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Setup Service"
+msgstr "Servizio Configurazione"
+
+msgid "Sign in or create an account on Drime.cloud."
+msgstr "Accedi o crea un account su Drime.cloud."
+
+msgid "Simulate / Run Scheduled Backup Now"
+msgstr "Simula / Esegui Cron Automatico Adesso"
+
+msgid "Site timezone: %1$s (current time: %2$s)."
+msgstr "Fuso orario sito: %1$s (ora attuale: %2$s)."
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Size: %s"
+msgstr "Dimensione: %s"
+
+msgid "Source file not found for encryption."
+msgstr "File di origine per la cifratura non trovato."
+
+msgid "Sponsor on GitHub"
+msgstr "Sponsorizza su GitHub"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Starting %s backup..."
+msgstr "Avvio del backup %s in corso..."
+
+msgid "Starting site restore procedure..."
+msgstr "Avvio della procedura di ripristino del sito..."
+
+msgid "Starting soon (waiting for trigger)..."
+msgstr "Avvio imminente (in attesa del trigger)..."
+
+msgid "Stored Cloud Backups (%d)"
+msgstr "Backup Cloud Salvati (%d)"
+
+msgid "Support SafeVault on GitHub Sponsors"
+msgstr "Supporta SafeVault su GitHub Sponsors"
+
+msgid "Sync Queue"
+msgstr "Sincronizza Coda"
+
+msgid "Synced to Drime.cloud"
+msgstr "Sincronizzato su Drime.cloud"
+
+msgid "Synced!"
+msgstr "Sincronizzato!"
+
+msgid "Synchronized table prefix in wp-config.php to \"%s\"."
+msgstr "Prefisso tabelle in wp-config.php sincronizzato a \"%s\"."
+
+msgid "Syncing..."
+msgstr "Sincronizzazione..."
+
+msgid "Tag"
+msgstr "Etichetta"
+
+msgid "Test Cloud Connection"
+msgstr "Test Connessione Cloud"
+
+msgid "Testing connection..."
+msgstr "Test connessione..."
+
+msgid "This backup is encrypted with AES-256-GCM. Enter decryption password (or leave empty to use saved password):"
+msgstr "Backup cifrato con AES-256-GCM. Inserisci la password di decifratura (o lascia vuoto per usare quella salvata):"
+
+msgid "Token defined via SAFEVAULT_DRIME_TOKEN constant in wp-config.php."
+msgstr "Token definito tramite costante SAFEVAULT_DRIME_TOKEN in wp-config.php."
+
+msgid "Too many redirects during download."
+msgstr "Troppi reindirizzamenti durante il download."
+
+msgid "Truncated ciphertext in encrypted file."
+msgstr "Testo cifrato tronco nel file cifrato."
+
+msgid "Truncated encrypted file header."
+msgstr "Intestazione del file cifrato tronca."
+
+msgid "Unable to create decrypted output file."
+msgstr "Impossibile creare il file decifrato di output."
+
+msgid "Unable to open encrypted file."
+msgstr "Impossibile aprire il file cifrato."
+
+msgid "Unable to open files for encryption."
+msgstr "Impossibile aprire i file per la cifratura."
+
+msgid "Unverified"
+msgstr "Non verificato"
+
+msgid "Update Guard"
+msgstr "Update Guard"
+
+msgid "Upload & Restore Site"
+msgstr "Carica & Ripristina Sito"
+
+msgid "Upload a local .zip or .enc archive to verify its integrity in a safe sandbox or restore your site:"
+msgstr "Carica un archivio locale .zip o .enc per verificarne l'integrità in sandbox o ripristinare il sito:"
+
+msgid "Upload completed successfully."
+msgstr "Caricamento completato con successo."
+
+msgid "Upload, Sandbox Test & Local Restore"
+msgstr "Caricamento, Test Sandbox & Ripristino Locale"
+
+msgid "Uploading backup to Drime.cloud..."
+msgstr "Caricamento backup su Drime.cloud..."
+
+msgid "Verification completed: %1$d confirmed in cloud, %2$d missing."
+msgstr "Verifica completata: %1$d confermati nel cloud, %2$d mancanti."
+
+msgid "Verify real cloud presence on Drime.cloud, restore your site in 1 click, or remove deleted entries."
+msgstr "Verifica la reale presenza su Drime.cloud, ripristina con 1 click o rimuovi le voci eliminate."
+
+msgid "Verifying cloud files..."
+msgstr "Verifica file nel cloud..."
+
+msgid "WARNING: Database dump failed."
+msgstr "ATTENZIONE: Dump del database non riuscito."
+
+msgid "WARNING: This will overwrite site files and database. Continue?"
+msgstr "ATTENZIONE: Verranno sovrascritti file e database del sito. Continuare?"
+
+msgid "Waiting for server trigger (overdue by"
+msgstr "In attesa trigger server (in ritardo di"
+
+msgid "Weekly"
+msgstr "Settimanale"
+
+msgid "Weekly (SafeVault)"
+msgstr "Settimanale (SafeVault)"
+
+msgid "WordPress & Content Files"
+msgstr "File WordPress e Contenuti (wp-content)"
+
+msgid "WordPress Virtual Cron (Traffic Dependent)"
+msgstr "Cron Virtuale WordPress (Dipendente dal Traffico)"
+
+msgid "Zero-knowledge cloud backups & 1-click disaster recovery by WpMaintenance."
+msgstr "Backup cloud zero-knowledge e disaster recovery 1-click by WpMaintenance."
+
+msgid "e.g. WordPress Backups (empty = root)"
+msgstr "es. Backup WordPress (vuoto = root)"
+
+msgid "min - check hosting cron)"
+msgstr "min - verifica cron hosting)"

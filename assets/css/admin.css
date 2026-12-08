@@ -1,0 +1,268 @@
+/* SafeVault Cloud Backup - Admin Styles */
+.safevault-wrap {
+    max-width: 1240px;
+    margin: 20px 20px 40px 0;
+    color: #0f172a;
+}
+
+.safevault-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #ffffff;
+    padding: 22px 26px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px -1px rgba(15, 23, 42, 0.05);
+    margin-bottom: 20px;
+    border-top: 4px solid #0284c7;
+}
+
+.safevault-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.safevault-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.safevault-header .description {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.safevault-badge {
+    display: inline-flex;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.safevault-badge-core {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.safevault-badge-pro {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: #ffffff;
+}
+
+.safevault-nav-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    background: #f1f5f9 !important;
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    margin: 0 0 22px 0 !important;
+}
+
+.safevault-nav-tabs .nav-tab {
+    margin: 0 !important;
+    float: none !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    color: #64748b !important;
+    font-weight: 600 !important;
+    padding: 8px 14px !important;
+}
+
+.safevault-nav-tabs .nav-tab-active {
+    background: #ffffff !important;
+    color: #0284c7 !important;
+    border-color: #cbd5e1 !important;
+}
+
+.safevault-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.safevault-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.safevault-kpi-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.safevault-kpi-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.safevault-kpi-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.safevault-grid-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+@media (max-width: 960px) {
+    .safevault-grid-cards {
+        grid-template-columns: 1fr;
+    }
+    .safevault-grid-cards > div[style*="span 2"] {
+        grid-column: span 1 !important;
+    }
+}
+
+.safevault-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+
+.safevault-diag-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.safevault-diag-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.safevault-diag-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.safevault-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.safevault-pill-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+.safevault-pill-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.safevault-pill-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.safevault-pill-info {
+    background: #f0f9ff;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+.safevault-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+}
+
+.safevault-actions-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.safevault-terminal-card {
+    margin-top: 22px;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #e2e8f0;
+}
+
+.safevault-terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #1e293b;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.safevault-terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.safevault-terminal-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.safevault-terminal-body {
+    padding: 16px;
+    font-family: monospace;
+    font-size: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.safevault-log {
+    margin: 0;
+    white-space: pre-wrap;
+    color: #e2e8f0;
+}
