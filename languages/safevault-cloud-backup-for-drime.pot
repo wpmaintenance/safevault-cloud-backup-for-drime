@@ -91,9 +91,6 @@ msgstr ""
 msgid "Blocked unsafe ZIP entry (path traversal): %s"
 msgstr ""
 
-msgid "Book Configuration Service on Payhip"
-msgstr ""
-
 msgid "Browse Folders"
 msgstr ""
 
@@ -191,9 +188,6 @@ msgid "Disabled"
 msgstr ""
 
 msgid "Disabled / Manual Only"
-msgstr ""
-
-msgid "Done-For-You Setup & Hosting Cron Service"
 msgstr ""
 
 msgid "Download failed with HTTP %d."
@@ -319,16 +313,10 @@ msgstr ""
 msgid "Frequency: %s"
 msgstr ""
 
-msgid "Full connection of your Drime.cloud API key and dedicated remote folder."
-msgstr ""
-
 msgid "Generate an API key in Drime.cloud Settings -> Developers. Need an account? %s"
 msgstr ""
 
 msgid "HTTP %d redirect without Location header."
-msgstr ""
-
-msgid "Initial encrypted full backup test and sandbox integrity verification check."
 msgstr ""
 
 msgid "Insufficient permissions."
@@ -481,9 +469,6 @@ msgstr ""
 msgid "SafeVault Cloud Backup"
 msgstr ""
 
-msgid "SafeVault Cloud Backup already includes all core backup, AES-256-GCM encryption, and 1-click restore features for free. If you prefer a technician to configure everything for you safely, you can book our optional one-time setup service."
-msgstr ""
-
 msgid "SafeVault Cloud Backup is developed independently by WpMaintenance and uses your own Drime.cloud account as remote backup destination."
 msgstr ""
 
@@ -502,16 +487,10 @@ msgstr ""
 msgid "Server returned HTML instead of backup archive."
 msgstr ""
 
-msgid "Server-level Cron job setup on your hosting panel so scheduled backups run reliably on time."
-msgstr ""
-
 msgid "Set your hosting cron every 5–15 minutes (*/5 * * * *) so WordPress runs queued jobs right on time."
 msgstr ""
 
 msgid "Settings"
-msgstr ""
-
-msgid "Setup Service"
 msgstr ""
 
 msgid "Sign in or create an account on Drime.cloud."

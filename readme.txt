@@ -66,7 +66,6 @@ This core plugin is 100% open source under GPLv2+. You can contribute, report is
 1. Dashboard Overview & Automated Backup Cron Diagnostics Center.
 2. Cloud Backups History, Remote File Verification & 1-Click Restore.
 3. Plugin Configuration, Multilingual Selector & Scheduling.
-4. Cryptographic Audit & Reporting Extensions (available with optional add-on).
 
 == Changelog ==
 

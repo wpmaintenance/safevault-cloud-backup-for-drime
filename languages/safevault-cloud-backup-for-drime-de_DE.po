@@ -93,9 +93,6 @@ msgstr "Backups & Wiederherstellung"
 msgid "Blocked unsafe ZIP entry (path traversal): %s"
 msgstr ""
 
-msgid "Book Configuration Service on Payhip"
-msgstr "Einrichtungsservice auf Payhip buchen"
-
 msgid "Browse Folders"
 msgstr "Ordner durchsuchen"
 
@@ -194,9 +191,6 @@ msgstr "Deaktiviert"
 
 msgid "Disabled / Manual Only"
 msgstr "Deaktiviert / Nur manuell"
-
-msgid "Done-For-You Setup & Hosting Cron Service"
-msgstr "Rundum-Einrichtungsservice & Server-Cron-Konfiguration"
 
 msgid "Download failed with HTTP %d."
 msgstr ""
@@ -321,17 +315,11 @@ msgstr "Ordner erstellt, aber ID konnte nicht abgerufen werden."
 msgid "Frequency: %s"
 msgstr "Häufigkeit: %s"
 
-msgid "Full connection of your Drime.cloud API key and dedicated remote folder."
-msgstr "Vollständige Einrichtung Ihres Drime.cloud-API-Schlüssels und dedizierten Remote-Ordners."
-
 msgid "Generate an API key in Drime.cloud Settings -> Developers. Need an account? %s"
 msgstr ""
 
 msgid "HTTP %d redirect without Location header."
 msgstr "HTTP %d-Weiterleitung ohne Location-Header."
-
-msgid "Initial encrypted full backup test and sandbox integrity verification check."
-msgstr "Vollständiger Test des ersten verschlüsselten Backups und Sandbox-Integritätsprüfung."
 
 msgid "Insufficient permissions."
 msgstr "Unzureichende Berechtigungen."
@@ -483,9 +471,6 @@ msgstr ""
 msgid "SafeVault Cloud Backup"
 msgstr ""
 
-msgid "SafeVault Cloud Backup already includes all core backup, AES-256-GCM encryption, and 1-click restore features for free. If you prefer a technician to configure everything for you safely, you can book our optional one-time setup service."
-msgstr "SafeVault Cloud Backup enthält bereits kostenlos alle Kernfunktionen für Backups, AES-256-GCM-Verschlüsselung und 1-Klick-Wiederherstellung. Wenn Sie möchten, dass ein Techniker alles sicher für Sie einrichtet, können Sie unseren optionalen einmaligen Einrichtungsservice buchen."
-
 msgid "SafeVault Cloud Backup is developed independently by WpMaintenance and uses your own Drime.cloud account as remote backup destination."
 msgstr ""
 
@@ -504,17 +489,11 @@ msgstr ""
 msgid "Server returned HTML instead of backup archive."
 msgstr ""
 
-msgid "Server-level Cron job setup on your hosting panel so scheduled backups run reliably on time."
-msgstr "Einrichtung eines Server-Cronjobs in Ihrem Hosting-Panel, damit geplante Backups zuverlässig pünktlich laufen."
-
 msgid "Set your hosting cron every 5–15 minutes (*/5 * * * *) so WordPress runs queued jobs right on time."
 msgstr ""
 
 msgid "Settings"
 msgstr "Einstellungen"
-
-msgid "Setup Service"
-msgstr "Einrichtungsservice"
 
 msgid "Sign in or create an account on Drime.cloud."
 msgstr ""

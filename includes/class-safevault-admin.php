@@ -249,9 +249,6 @@ class SafeVault_Admin {
             'settings' => '⚙️ ' . __('Settings', 'safevault-cloud-backup-for-drime'),
             'storage'  => '☁️ ' . __('Drime.cloud Guide', 'safevault-cloud-backup-for-drime'),
         ];
-        if (apply_filters('safevault_show_setup_service_tab', false)) {
-            $tabs['setup'] = '🛠️ ' . __('Setup Service', 'safevault-cloud-backup-for-drime');
-        }
         $tabs = (array) apply_filters('safevault_admin_tabs', $tabs);
 
         $brand_title = (string) apply_filters('safevault_brand_title', __('SafeVault Cloud Backup', 'safevault-cloud-backup-for-drime'));
@@ -270,11 +267,6 @@ class SafeVault_Admin {
                 </div>
                 <div class="safevault-header-actions">
                     <?php do_action('safevault_header_actions'); ?>
-                    <?php if (apply_filters('safevault_show_sponsor_links', false)): ?>
-                        <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary">
-                            ❤️ <?php esc_html_e('Sponsor on GitHub', 'safevault-cloud-backup-for-drime'); ?>
-                        </a>
-                    <?php endif; ?>
                 </div>
             </div>
 
@@ -303,13 +295,6 @@ class SafeVault_Admin {
                         break;
                     case 'storage':
                         $this->tab_storage_guide();
-                        break;
-                    case 'setup':
-                        if (apply_filters('safevault_show_setup_service_tab', false)) {
-                            $this->tab_setup_service();
-                        } else {
-                            $this->tab_overview($last_run, $next_run, $history);
-                        }
                         break;
                     default:
                         $handled = (bool) apply_filters('safevault_render_tab', false, $active_tab);
@@ -870,31 +855,6 @@ class SafeVault_Admin {
             <p style="margin-top:16px;">
                 <a href="https://app.drime.cloud/register" target="_blank" rel="noopener noreferrer" class="button button-primary">
                     🚀 <?php esc_html_e('Open Drime.cloud', 'safevault-cloud-backup-for-drime'); ?>
-                </a>
-                <?php if (apply_filters('safevault_show_sponsor_links', false)): ?>
-                    <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="margin-left:8px;">
-                        ❤️ <?php esc_html_e('Support SafeVault on GitHub Sponsors', 'safevault-cloud-backup-for-drime'); ?>
-                    </a>
-                <?php endif; ?>
-            </p>
-        </div>
-        <?php
-    }
-
-    private function tab_setup_service(): void {
-        $service_url = (string) apply_filters('safevault_setup_service_url', 'https://payhip.com/b/AIqGK');
-        ?>
-        <div class="safevault-card">
-            <h2>🛠️ <?php esc_html_e('Done-For-You Setup & Hosting Cron Service', 'safevault-cloud-backup-for-drime'); ?></h2>
-            <p><?php esc_html_e('SafeVault Cloud Backup already includes all core backup, AES-256-GCM encryption, and 1-click restore features for free. If you prefer a technician to configure everything for you safely, you can book our optional one-time setup service.', 'safevault-cloud-backup-for-drime'); ?></p>
-            <ul style="line-height:1.8; color:#334155; list-style:disc; padding-left:20px;">
-                <li><?php esc_html_e('Full connection of your Drime.cloud API key and dedicated remote folder.', 'safevault-cloud-backup-for-drime'); ?></li>
-                <li><?php esc_html_e('Server-level Cron job setup on your hosting panel so scheduled backups run reliably on time.', 'safevault-cloud-backup-for-drime'); ?></li>
-                <li><?php esc_html_e('Initial encrypted full backup test and sandbox integrity verification check.', 'safevault-cloud-backup-for-drime'); ?></li>
-            </ul>
-            <p style="margin-top:16px;">
-                <a href="<?php echo esc_url($service_url); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary">
-                    🚀 <?php esc_html_e('Book Configuration Service on Payhip', 'safevault-cloud-backup-for-drime'); ?>
                 </a>
             </p>
         </div>

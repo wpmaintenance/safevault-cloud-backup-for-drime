@@ -242,6 +242,7 @@ class SafeVault_API {
         }
 
         if (!is_numeric($clean_id)) {
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Drime.cloud entry hash IDs are base64-encoded numeric IDs.
             $decoded = base64_decode($clean_id, true);
             if ($decoded !== false && preg_match('/^(\d+)\|?/', $decoded, $m)) {
                 $clean_id = $m[1];
@@ -274,6 +275,7 @@ class SafeVault_API {
         }
 
         if (!is_numeric($clean_id)) {
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Decoding Drime.cloud base64 entry hash ID.
             $decoded = base64_decode($clean_id, true);
             if ($decoded !== false && preg_match('/^(\d+)\|?/', $decoded, $m)) {
                 $clean_id = $m[1];
@@ -464,8 +466,10 @@ class SafeVault_API {
 
         if (is_numeric($clean_id)) {
             $numeric_id = (int) $clean_id;
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Building Drime.cloud hash identifier from numeric file entry ID.
             $hash       = rtrim(base64_encode($clean_id . '|'), '=');
         } else {
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Decoding Drime.cloud hash identifier to extract numeric file entry ID.
             $decoded = base64_decode($clean_id, true);
             if ($decoded !== false && preg_match('/^(\d+)\|?/', $decoded, $matches)) {
                 $numeric_id = (int) $matches[1];
