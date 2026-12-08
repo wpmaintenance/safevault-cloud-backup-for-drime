@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       SafeVault Cloud Backup for Drime
- * Plugin URI:        https://wpmaintenance.top
+ * Plugin URI:        https://github.com/wpmaintenance/safevault-cloud-backup-for-drime
  * Description:       Reliable, zero-knowledge WordPress backups to Drime.cloud. Includes automated clock-aligned scheduling, streaming uploads, AES-256-GCM encryption, 1-click restore, and sandbox integrity testing.
  * Version:           1.0.0
  * Requires at least: 6.2
