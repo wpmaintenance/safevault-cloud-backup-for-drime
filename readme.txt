@@ -1,6 +1,5 @@
 === SafeVault Cloud Backup for Drime ===
 Contributors: wpmaintenance
-Donate link: https://github.com/sponsors/wpmaintenance
 Tags: backup, cloud backup, drime, encrypted backup, restore
 Requires at least: 6.2
 Tested up to: 7.1
@@ -60,7 +59,7 @@ No. All AES-256-GCM encryption and decryption happens locally on your WordPress 
 If `DISABLE_WP_CRON` is enabled on your server, schedule a cron job every 5–15 minutes calling `https://yoursite.com/wp-cron.php?doing_wp_cron` via cURL or CLI. Use the Diagnostics Center on the Dashboard to inspect server cron logs.
 
 = How can I support development? =
-This core plugin is 100% open source under GPLv2+. You can support maintenance via [GitHub Sponsors](https://github.com/sponsors/wpmaintenance).
+This core plugin is 100% open source under GPLv2+. You can contribute, report issues, or follow updates on [GitHub](https://github.com/wpmaintenance/safevault-cloud-backup-for-drime).
 
 == Screenshots ==
 

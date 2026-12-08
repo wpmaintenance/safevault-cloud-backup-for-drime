@@ -270,9 +270,11 @@ class SafeVault_Admin {
                 </div>
                 <div class="safevault-header-actions">
                     <?php do_action('safevault_header_actions'); ?>
-                    <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary">
-                        ❤️ <?php esc_html_e('Sponsor on GitHub', 'safevault-cloud-backup-for-drime'); ?>
-                    </a>
+                    <?php if (apply_filters('safevault_show_sponsor_links', false)): ?>
+                        <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary">
+                            ❤️ <?php esc_html_e('Sponsor on GitHub', 'safevault-cloud-backup-for-drime'); ?>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -869,9 +871,11 @@ class SafeVault_Admin {
                 <a href="https://app.drime.cloud/register" target="_blank" rel="noopener noreferrer" class="button button-primary">
                     🚀 <?php esc_html_e('Open Drime.cloud', 'safevault-cloud-backup-for-drime'); ?>
                 </a>
-                <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="margin-left:8px;">
-                    ❤️ <?php esc_html_e('Support SafeVault on GitHub Sponsors', 'safevault-cloud-backup-for-drime'); ?>
-                </a>
+                <?php if (apply_filters('safevault_show_sponsor_links', false)): ?>
+                    <a href="https://github.com/sponsors/wpmaintenance" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="margin-left:8px;">
+                        ❤️ <?php esc_html_e('Support SafeVault on GitHub Sponsors', 'safevault-cloud-backup-for-drime'); ?>
+                    </a>
+                <?php endif; ?>
             </p>
         </div>
         <?php
