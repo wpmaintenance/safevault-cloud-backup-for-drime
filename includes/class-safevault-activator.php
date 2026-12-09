@@ -21,11 +21,26 @@ class SafeVault_Activator {
             );
         }
 
-        if (!file_exists(SAFEVAULT_STORAGE)) {
-            wp_mkdir_p(SAFEVAULT_STORAGE);
+        self::protect_dir(SAFEVAULT_STORAGE);
+
+        if (class_exists('SafeVault_Admin')) {
+            SafeVault_Admin::reschedule_cron();
+        }
+    }
+
+    /**
+     * Create a directory if needed and write web-server deny rules (.htaccess, web.config, index.php).
+     */
+    public static function protect_dir(string $dir): void {
+        if ($dir === '') {
+            return;
+        }
+        $dir = trailingslashit($dir);
+        if (!file_exists($dir)) {
+            wp_mkdir_p($dir);
         }
 
-        $htaccess = SAFEVAULT_STORAGE . '.htaccess';
+        $htaccess = $dir . '.htaccess';
         if (!file_exists($htaccess)) {
             $content = "# Deny direct access on Apache 2.4 and 2.2\n"
                      . "<IfModule mod_authz_core.c>\n"
@@ -34,10 +49,10 @@ class SafeVault_Activator {
                      . "<IfModule !mod_authz_core.c>\n"
                      . "    Deny from all\n"
                      . "</IfModule>\n";
-            file_put_contents($htaccess, $content);
+            @file_put_contents($htaccess, $content);
         }
 
-        $web_config = SAFEVAULT_STORAGE . 'web.config';
+        $web_config = $dir . 'web.config';
         if (!file_exists($web_config)) {
             $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                  . "<configuration>\n"
@@ -47,16 +62,12 @@ class SafeVault_Activator {
                  . "    </authorization>\n"
                  . "  </system.webServer>\n"
                  . "</configuration>\n";
-            file_put_contents($web_config, $xml);
+            @file_put_contents($web_config, $xml);
         }
 
-        $index = SAFEVAULT_STORAGE . 'index.php';
+        $index = $dir . 'index.php';
         if (!file_exists($index)) {
-            file_put_contents($index, "<?php\n// Silence is golden.\n");
-        }
-
-        if (class_exists('SafeVault_Admin')) {
-            SafeVault_Admin::reschedule_cron();
+            @file_put_contents($index, "<?php\n// Silence is golden.\n");
         }
     }
 

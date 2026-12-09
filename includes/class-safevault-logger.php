@@ -16,13 +16,16 @@ class SafeVault_Logger {
 
     public static function get_log_file(): string {
         if (self::$log_file === null) {
-            $dir = SAFEVAULT_STORAGE . 'logs/';
-            if (!file_exists($dir)) {
-                wp_mkdir_p($dir);
-                file_put_contents($dir . '.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
-                file_put_contents($dir . 'index.php', "<?php\n// Silence is golden.\n");
+            $token = (string) get_option('safevault_log_dir_token', '');
+            if ($token === '' || !preg_match('/^[a-f0-9]{32}$/', $token)) {
+                $token = bin2hex(random_bytes(16));
+                update_option('safevault_log_dir_token', $token, false);
             }
-            self::$log_file = $dir . 'safevault-backup.log';
+
+            $dir = trailingslashit(SAFEVAULT_STORAGE) . 'logs-' . $token . '/';
+            SafeVault_Activator::protect_dir(SAFEVAULT_STORAGE);
+            SafeVault_Activator::protect_dir($dir);
+            self::$log_file = $dir . 'safevault-' . substr($token, 0, 12) . '.log';
         }
         return self::$log_file;
     }

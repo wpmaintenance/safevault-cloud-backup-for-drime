@@ -18,11 +18,12 @@ class SafeVault_Staging {
 
         SafeVault_Logger::info('Sandbox: Starting dry-run verification', ['archive' => basename($archive_path)]);
 
-        $tmp = trailingslashit(get_temp_dir()) . 'safevault-sandbox-' . wp_generate_password(8, false);
+        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-sandbox-' . wp_generate_password(8, false);
         if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(SAFEVAULT_STORAGE) . 'tmp/safevault-sandbox-' . wp_generate_password(8, false);
+            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-sandbox-' . wp_generate_password(8, false);
             wp_mkdir_p($tmp);
         }
+        SafeVault_Activator::protect_dir($tmp);
 
         $target_zip = $archive_path;
         $header     = @file_get_contents($archive_path, false, null, 0, 4);

@@ -140,7 +140,7 @@ class SafeVault_Admin {
             'safevault_daily'  => __('Daily (Once a day)', 'safevault-cloud-backup-for-drime'),
             'safevault_weekly' => __('Weekly', 'safevault-cloud-backup-for-drime'),
         ]);
-        return $labels[$schedule] ?? esc_html($schedule);
+        return $labels[$schedule] ?? $schedule;
     }
 
     public function sanitize_folder_name(mixed $value): string {
@@ -256,7 +256,16 @@ class SafeVault_Admin {
         <div class="wrap safevault-wrap">
             <div class="safevault-header">
                 <div class="safevault-brand-row">
-                    <?php echo self::get_brand_svg(44); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php
+                    echo wp_kses(self::get_brand_svg(44), [
+                        'svg'            => ['xmlns' => true, 'viewbox' => true, 'width' => true, 'height' => true, 'style' => true],
+                        'defs'           => [],
+                        'lineargradient' => ['id' => true, 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true],
+                        'stop'           => ['offset' => true, 'stop-color' => true],
+                        'rect'           => ['width' => true, 'height' => true, 'rx' => true, 'x' => true, 'y' => true, 'fill' => true],
+                        'path'           => ['d' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linejoin' => true, 'stroke-linecap' => true],
+                    ]);
+                    ?>
                     <div>
                         <h1>
                             <?php echo esc_html($brand_title); ?>
@@ -327,7 +336,7 @@ class SafeVault_Admin {
         $retention      = min($max_allowed, (int) get_option('safevault_retention', 5));
         $backups_count  = count($history);
         $formatted_next = $next_run ? get_date_from_gmt(gmdate('Y-m-d H:i:s', $next_run), 'd/m/Y H:i') : __('Disabled', 'safevault-cloud-backup-for-drime');
-        $formatted_last = $last_run !== '' ? esc_html($last_run) : __('No recent backups', 'safevault-cloud-backup-for-drime');
+        $formatted_last = $last_run !== '' ? $last_run : __('No recent backups', 'safevault-cloud-backup-for-drime');
         $folder_label   = (string) get_option('safevault_folder_name', '') ?: __('Root Directory', 'safevault-cloud-backup-for-drime');
         $sched          = (string) get_option('safevault_schedule', 'safevault_weekly');
         ?>
@@ -360,7 +369,7 @@ class SafeVault_Admin {
                     <span>⏱️</span>
                 </div>
                 <div class="safevault-kpi-value" style="font-size:<?php echo $last_run !== '' ? '16px' : '20px'; ?>;">
-                    <?php echo $formatted_last; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php echo esc_html($formatted_last); ?>
                 </div>
                 <div class="safevault-kpi-sub">
                     <?php echo $last_run !== '' ? esc_html__('Synced to Drime.cloud', 'safevault-cloud-backup-for-drime') : esc_html__('Awaiting first backup', 'safevault-cloud-backup-for-drime'); ?>
@@ -483,7 +492,7 @@ class SafeVault_Admin {
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; margin:16px 0; font-size:13px;">
                     <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
                         <span style="color:#64748b;"><?php esc_html_e('Encryption:', 'safevault-cloud-backup-for-drime'); ?></span>
-                        <strong><?php echo get_option('safevault_encrypt', 0) ? '🔒 AES-256-GCM' : esc_html__('Disabled', 'safevault-cloud-backup-for-drime'); ?></strong>
+                        <strong><?php echo esc_html(get_option('safevault_encrypt', 0) ? '🔒 AES-256-GCM' : __('Disabled', 'safevault-cloud-backup-for-drime')); ?></strong>
                     </div>
                     <div style="display:flex; justify-content:space-between;">
                         <span style="color:#64748b;"><?php esc_html_e('Destination:', 'safevault-cloud-backup-for-drime'); ?></span>
@@ -654,7 +663,7 @@ class SafeVault_Admin {
                             <td><strong><?php echo esc_html($h['name'] ?? ''); ?></strong></td>
                             <td><?php echo esc_html($h['time'] ?? ''); ?></td>
                             <td><?php echo esc_html(size_format((int) ($h['size'] ?? 0))); ?></td>
-                            <td><?php echo !empty($h['encrypted']) ? '🔒 AES-256' : '—'; ?></td>
+                            <td><?php echo esc_html(!empty($h['encrypted']) ? '🔒 AES-256' : '—'); ?></td>
                             <td><span class="safevault-pill safevault-pill-info"><?php echo esc_html($h['tag'] ?? 'Standard'); ?></span></td>
                             <td>
                                 <?php

@@ -41,14 +41,15 @@ class SafeVault_Restore {
         $this->log(__('Starting site restore procedure...', 'safevault-cloud-backup-for-drime'));
         do_action('safevault_restore_start', $source_id, $options);
 
-        $tmp = trailingslashit(get_temp_dir()) . 'safevault-restore-' . wp_generate_password(10, false);
+        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-restore-' . wp_generate_password(10, false);
         if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(SAFEVAULT_STORAGE) . 'tmp/safevault-restore-' . wp_generate_password(10, false);
+            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-restore-' . wp_generate_password(10, false);
             if (!wp_mkdir_p($tmp)) {
                 $this->log(__('ERROR: Unable to create temporary directory.', 'safevault-cloud-backup-for-drime'));
                 return false;
             }
         }
+        SafeVault_Activator::protect_dir($tmp);
 
         $filename         = (string) ($options['filename'] ?? '');
         $is_encrypted_opt = !empty($options['encrypted']) || str_ends_with(strtolower($filename), '.enc');
@@ -226,8 +227,11 @@ class SafeVault_Restore {
         WP_Filesystem();
         global $wp_filesystem;
 
-        $root    = trailingslashit(ABSPATH);
-        $exclude = ['database.sql', 'manifest.json', 'wp-config.php'];
+        $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
+        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $upload_info = wp_upload_dir(null, false);
+        $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
+        $exclude     = ['database.sql', 'manifest.json', 'wp-config.php'];
 
         $it = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($extract_dir, RecursiveDirectoryIterator::SKIP_DOTS),
@@ -239,7 +243,30 @@ class SafeVault_Restore {
             if (in_array($rel, $exclude, true) || str_contains($rel, '..')) {
                 continue;
             }
-            $target = $root . $rel;
+
+            if ($rel === '_safevault_uploads') {
+                if ($uploads_dir !== '') {
+                    wp_mkdir_p($uploads_dir);
+                }
+                continue;
+            }
+            if ($rel === '_safevault_content') {
+                wp_mkdir_p($content_dir);
+                continue;
+            }
+
+            if (str_starts_with($rel, '_safevault_uploads/') && $uploads_dir !== '') {
+                $target = $uploads_dir . substr($rel, 19);
+            } elseif (str_starts_with($rel, '_safevault_content/')) {
+                $target = $content_dir . substr($rel, 19);
+            } elseif (str_starts_with($rel, 'wp-content/uploads/') && $uploads_dir !== '') {
+                $target = $uploads_dir . substr($rel, 19);
+            } elseif (str_starts_with($rel, 'wp-content/')) {
+                $target = $content_dir . substr($rel, 11);
+            } else {
+                $target = $abs_root . $rel;
+            }
+
             if ($file->isDir()) {
                 wp_mkdir_p($target);
             } elseif ($file->isFile()) {

@@ -98,24 +98,37 @@ class SafeVault_Backup {
         $include_files = isset($extra['include_files']) ? (bool) $extra['include_files'] : (bool) get_option('safevault_include_files', 1);
         $encrypt       = (bool) get_option('safevault_encrypt', 0);
 
+        $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
+        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $upload_info = wp_upload_dir(null, false);
+        $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
+
         $user_exclude_files = (string) get_option('safevault_exclude_files', "wp-content/cache\nwp-content/upgrade");
-        $exclude_files      = array_filter(array_map('trim', explode("\n", $user_exclude_files)));
-        $exclude_files      = array_unique(array_merge($exclude_files, [
-            'wp-content/cache',
-            'wp-content/upgrade',
-            'wp-content/safevault-storage',
-            'wp-content/drime-backups',
-            'wp-content/drime-pro-storage',
+        $raw_excludes       = array_filter(array_map('trim', explode("\n", $user_exclude_files)));
+        $exclude_files      = [];
+        foreach ($raw_excludes as $entry) {
+            $norm = ltrim(wp_normalize_path((string) $entry), '/\\');
+            if (str_starts_with($norm, 'wp-content/')) {
+                $exclude_files[] = $content_dir . substr($norm, 11);
+            }
+            $exclude_files[] = $abs_root . $norm;
+        }
+        $exclude_files = array_unique(array_merge($exclude_files, [
+            $content_dir . 'cache',
+            $content_dir . 'upgrade',
+            rtrim(wp_normalize_path(SAFEVAULT_STORAGE), '/'),
+            $content_dir . 'drime-backups',
+            $content_dir . 'drime-pro-storage',
         ]));
-        $exclude_files      = (array) apply_filters('safevault_backup_exclude_files', $exclude_files, $type);
+        $exclude_files = (array) apply_filters('safevault_backup_exclude_files', $exclude_files, $type);
 
         $user_exclude_tables = (string) get_option('safevault_exclude_tables', '');
         $exclude_tables      = array_filter(array_map('trim', explode("\n", $user_exclude_tables)));
         $exclude_tables      = (array) apply_filters('safevault_backup_exclude_tables', $exclude_tables, $type);
 
-        $tmp = trailingslashit(get_temp_dir()) . 'safevault-' . wp_generate_password(10, false);
+        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-' . wp_generate_password(10, false);
         if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(SAFEVAULT_STORAGE) . 'tmp/safevault-' . wp_generate_password(10, false);
+            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-' . wp_generate_password(10, false);
             if (!wp_mkdir_p($tmp)) {
                 $msg = __('ERROR: Unable to create temporary directory.', 'safevault-cloud-backup-for-drime');
                 $this->log($msg);
@@ -128,6 +141,7 @@ class SafeVault_Backup {
                 return false;
             }
         }
+        SafeVault_Activator::protect_dir($tmp);
 
         $ts        = current_time('Ymd-His');
         $site_slug = sanitize_title(get_bloginfo('name')) ?: 'wordpress';
@@ -308,51 +322,86 @@ class SafeVault_Backup {
     }
 
     private function add_files(ZipArchive $zip, array $exclude, string $tmp_dir = ''): int {
-        $root        = trailingslashit(ABSPATH);
+        $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
+        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $upload_info = wp_upload_dir(null, false);
+        $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
+
         $exclude_abs = [];
-        foreach ($exclude as $rel) {
-            $exclude_abs[] = wp_normalize_path($root . ltrim((string) $rel, '/\\'));
+        foreach ($exclude as $item) {
+            $norm = wp_normalize_path((string) $item);
+            $exclude_abs[] = (str_starts_with($norm, '/') || preg_match('#^[a-zA-Z]:/#', $norm))
+                ? rtrim($norm, '/')
+                : rtrim($abs_root . ltrim($norm, '/'), '/');
         }
         if ($tmp_dir !== '') {
-            $exclude_abs[] = wp_normalize_path($tmp_dir);
+            $exclude_abs[] = rtrim(wp_normalize_path($tmp_dir), '/');
+        }
+
+        // Map WordPress root, WP_CONTENT_DIR, and wp_upload_dir() separately so external content/uploads are always captured cleanly.
+        $scan_roots = [
+            ['path' => $abs_root, 'prefix' => '', 'skip' => array_filter([$content_dir, $uploads_dir])],
+            ['path' => $content_dir, 'prefix' => '_safevault_content/', 'skip' => array_filter([$uploads_dir])],
+        ];
+        if ($uploads_dir !== '' && is_dir($uploads_dir)) {
+            $scan_roots[] = ['path' => $uploads_dir, 'prefix' => '_safevault_uploads/', 'skip' => []];
         }
 
         $count = 0;
-        $it    = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::SELF_FIRST
-        );
+        foreach ($scan_roots as $root_spec) {
+            $scan_path = $root_spec['path'];
+            if (!is_dir($scan_path)) {
+                continue;
+            }
 
-        foreach ($it as $file) {
-            $path = wp_normalize_path($file->getPathname());
-
-            $skip = false;
-            foreach ($exclude_abs as $ep) {
-                if (str_starts_with($path, $ep)) {
-                    $skip = true;
-                    break;
+            $filter = new RecursiveCallbackFilterIterator(
+                new RecursiveDirectoryIterator($scan_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                static function (SplFileInfo $current) use ($root_spec, $exclude_abs): bool {
+                    $p = wp_normalize_path($current->getPathname());
+                    foreach ($root_spec['skip'] as $child_root) {
+                        if ($p === rtrim($child_root, '/') || str_starts_with($p, $child_root)) {
+                            return false;
+                        }
+                    }
+                    foreach ($exclude_abs as $ep) {
+                        if ($ep !== '' && ($p === $ep || str_starts_with($p, trailingslashit($ep)))) {
+                            return false;
+                        }
+                    }
+                    if (str_contains($p, '/safevault-') || str_contains($p, '/drime-pro-')) {
+                        return false;
+                    }
+                    return true;
                 }
-            }
-            if ($skip || str_contains($path, '/safevault-') || str_contains($path, '/drime-pro-')) {
-                continue;
-            }
+            );
+            $it = new RecursiveIteratorIterator($filter, RecursiveIteratorIterator::SELF_FIRST);
 
-            $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-            if (in_array($ext, ['zip', 'enc', 'tar', 'gz', 'bz2', 'sql', 'log'], true) && str_contains($path, '/wp-content/')) {
-                continue;
-            }
+            foreach ($it as $file) {
+                $path = wp_normalize_path($file->getPathname());
 
-            $rel = ltrim(str_replace(wp_normalize_path($root), '', $path), '/\\');
-            if ($file->isDir()) {
-                $zip->addEmptyDir($rel);
-            } elseif ($file->isFile()) {
-                $file_size = (int) $file->getSize();
-                if ($file_size > 120 * 1024 * 1024) {
-                    SafeVault_Logger::warn('Skipping oversized file (>120 MB)', ['file' => $rel, 'size' => size_format($file_size)]);
+                $ext        = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+                $in_content = str_starts_with($path, $content_dir) || ($uploads_dir !== '' && str_starts_with($path, $uploads_dir));
+                if (in_array($ext, ['zip', 'enc', 'tar', 'gz', 'bz2', 'sql', 'log'], true) && $in_content) {
                     continue;
                 }
-                if ($zip->addFile($path, $rel)) {
-                    $count++;
+
+                $sub_rel = ltrim(str_replace($scan_path, '', $path), '/');
+                if ($sub_rel === '') {
+                    continue;
+                }
+                $rel = $root_spec['prefix'] . $sub_rel;
+
+                if ($file->isDir()) {
+                    $zip->addEmptyDir($rel);
+                } elseif ($file->isFile()) {
+                    $file_size = (int) $file->getSize();
+                    if ($file_size > 120 * 1024 * 1024) {
+                        SafeVault_Logger::warn('Skipping oversized file (>120 MB)', ['file' => $rel, 'size' => size_format($file_size)]);
+                        continue;
+                    }
+                    if ($zip->addFile($path, $rel)) {
+                        $count++;
+                    }
                 }
             }
         }

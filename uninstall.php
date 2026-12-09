@@ -36,6 +36,7 @@ $safevault_options = [
     'safevault_last_cron_size',
     'safevault_last_cron_file',
     'safevault_last_cron_error',
+    'safevault_log_dir_token',
 ];
 
 foreach ($safevault_options as $safevault_opt) {
