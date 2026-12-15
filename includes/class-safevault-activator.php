@@ -29,45 +29,90 @@ class SafeVault_Activator {
     }
 
     /**
-     * Create a directory if needed and write web-server deny rules (.htaccess, web.config, index.php).
+     * Create a directory if needed and write web-server deny rules (.htaccess, web.config, index.php) via WP_Filesystem.
      */
-    public static function protect_dir(string $dir): void {
+    public static function protect_dir(string $dir): bool {
         if ($dir === '') {
-            return;
-        }
-        $dir = trailingslashit($dir);
-        if (!file_exists($dir)) {
-            wp_mkdir_p($dir);
+            return false;
         }
 
-        $htaccess = $dir . '.htaccess';
-        if (!file_exists($htaccess)) {
-            $content = "# Deny direct access on Apache 2.4 and 2.2\n"
-                     . "<IfModule mod_authz_core.c>\n"
-                     . "    Require all denied\n"
-                     . "</IfModule>\n"
-                     . "<IfModule !mod_authz_core.c>\n"
-                     . "    Deny from all\n"
-                     . "</IfModule>\n";
-            @file_put_contents($htaccess, $content);
+        $dir = trailingslashit(wp_normalize_path($dir));
+        if (!is_dir($dir) && !wp_mkdir_p($dir)) {
+            self::log_fs_error('Failed to create protected directory: ' . $dir);
+            return false;
         }
 
-        $web_config = $dir . 'web.config';
-        if (!file_exists($web_config)) {
-            $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-                 . "<configuration>\n"
-                 . "  <system.webServer>\n"
-                 . "    <authorization>\n"
-                 . "      <deny users=\"*\" />\n"
-                 . "    </authorization>\n"
-                 . "  </system.webServer>\n"
-                 . "</configuration>\n";
-            @file_put_contents($web_config, $xml);
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        if (!WP_Filesystem()) {
+            self::log_fs_error('WP_Filesystem initialization failed for directory: ' . $dir);
+            return false;
         }
 
-        $index = $dir . 'index.php';
-        if (!file_exists($index)) {
-            @file_put_contents($index, "<?php\n// Silence is golden.\n");
+        global $wp_filesystem;
+        if (!($wp_filesystem instanceof WP_Filesystem_Base)) {
+            self::log_fs_error('WP_Filesystem unavailable for directory: ' . $dir);
+            return false;
+        }
+
+        $rules = [
+            '.htaccess'  => "# Deny direct access on Apache 2.4 and 2.2\n"
+                          . "<IfModule mod_authz_core.c>\n"
+                          . "    Require all denied\n"
+                          . "</IfModule>\n"
+                          . "<IfModule !mod_authz_core.c>\n"
+                          . "    Deny from all\n"
+                          . "</IfModule>\n",
+            'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                          . "<configuration>\n"
+                          . "  <system.webServer>\n"
+                          . "    <authorization>\n"
+                          . "      <deny users=\"*\" />\n"
+                          . "    </authorization>\n"
+                          . "  </system.webServer>\n"
+                          . "</configuration>\n",
+            'index.php'  => "<?php\n// Silence is golden.\n",
+        ];
+
+        $chmod = defined('FS_CHMOD_FILE') ? FS_CHMOD_FILE : 0644;
+        $ok    = true;
+        foreach ($rules as $filename => $content) {
+            $path = $dir . $filename;
+            if (!$wp_filesystem->exists($path) && !$wp_filesystem->put_contents($path, $content, $chmod)) {
+                self::log_fs_error('Failed writing protection file: ' . $path);
+                $ok = false;
+            }
+        }
+
+        return $ok;
+    }
+
+    /**
+     * Create an unguessable temporary working directory protected by deny rules and restrictive permissions.
+     */
+    public static function create_temp_dir(string $prefix = 'safevault-'): string|false {
+        $token = bin2hex(random_bytes(16));
+        $candidates = [
+            trailingslashit(wp_normalize_path(get_temp_dir())) . $prefix . $token,
+            trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp-' . $token . '/' . $prefix . substr($token, 0, 12),
+        ];
+
+        foreach ($candidates as $candidate) {
+            if (wp_mkdir_p($candidate) && self::protect_dir($candidate)) {
+                global $wp_filesystem;
+                if ($wp_filesystem instanceof WP_Filesystem_Base) {
+                    $wp_filesystem->chmod($candidate, 0700);
+                }
+                return $candidate;
+            }
+        }
+
+        return false;
+    }
+
+    private static function log_fs_error(string $message): void {
+        if (defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Explicit filesystem protection error reporting without recursion into logger.
+            error_log('[SafeVault] ' . $message);
         }
     }
 

@@ -41,15 +41,11 @@ class SafeVault_Restore {
         $this->log(__('Starting site restore procedure...', 'safevault-cloud-backup-for-drime'));
         do_action('safevault_restore_start', $source_id, $options);
 
-        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-restore-' . wp_generate_password(10, false);
-        if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-restore-' . wp_generate_password(10, false);
-            if (!wp_mkdir_p($tmp)) {
-                $this->log(__('ERROR: Unable to create temporary directory.', 'safevault-cloud-backup-for-drime'));
-                return false;
-            }
+        $tmp = SafeVault_Activator::create_temp_dir('safevault-restore-');
+        if ($tmp === false) {
+            $this->log(__('ERROR: Unable to create protected temporary directory.', 'safevault-cloud-backup-for-drime'));
+            return false;
         }
-        SafeVault_Activator::protect_dir($tmp);
 
         $filename         = (string) ($options['filename'] ?? '');
         $is_encrypted_opt = !empty($options['encrypted']) || str_ends_with(strtolower($filename), '.enc');

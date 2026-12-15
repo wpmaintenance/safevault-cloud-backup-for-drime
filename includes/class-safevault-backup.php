@@ -76,8 +76,12 @@ class SafeVault_Backup {
 
         set_transient($lock_key, current_time('mysql'), 30 * MINUTE_IN_SECONDS);
 
-        register_shutdown_function(static function () use ($lock_key, $type): void {
+        $cleanup_tmp = '';
+        register_shutdown_function(static function () use ($lock_key, $type, &$cleanup_tmp): void {
             delete_transient($lock_key);
+            if ($cleanup_tmp !== '' && is_dir($cleanup_tmp)) {
+                SafeVault_Activator::delete_dir($cleanup_tmp);
+            }
             $error = error_get_last();
             if ($error && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
                 $err_msg = 'PHP Fatal Error: ' . $error['message'] . ' in ' . basename($error['file']) . ':' . $error['line'];
@@ -126,22 +130,19 @@ class SafeVault_Backup {
         $exclude_tables      = array_filter(array_map('trim', explode("\n", $user_exclude_tables)));
         $exclude_tables      = (array) apply_filters('safevault_backup_exclude_tables', $exclude_tables, $type);
 
-        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-' . wp_generate_password(10, false);
-        if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-' . wp_generate_password(10, false);
-            if (!wp_mkdir_p($tmp)) {
-                $msg = __('ERROR: Unable to create temporary directory.', 'safevault-cloud-backup-for-drime');
-                $this->log($msg);
-                delete_transient($lock_key);
-                if ($type === 'scheduled') {
-                    update_option('safevault_last_cron_status', 'error');
-                    update_option('safevault_last_cron_error', $msg);
-                    update_option('safevault_last_cron_time', current_time('mysql'));
-                }
-                return false;
+        $tmp = SafeVault_Activator::create_temp_dir('safevault-');
+        if ($tmp === false) {
+            $msg = __('ERROR: Unable to create protected temporary directory.', 'safevault-cloud-backup-for-drime');
+            $this->log($msg);
+            delete_transient($lock_key);
+            if ($type === 'scheduled') {
+                update_option('safevault_last_cron_status', 'error');
+                update_option('safevault_last_cron_error', $msg);
+                update_option('safevault_last_cron_time', current_time('mysql'));
             }
+            return false;
         }
-        SafeVault_Activator::protect_dir($tmp);
+        $cleanup_tmp = $tmp;
 
         $ts        = current_time('Ymd-His');
         $site_slug = sanitize_title(get_bloginfo('name')) ?: 'wordpress';

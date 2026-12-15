@@ -18,12 +18,10 @@ class SafeVault_Staging {
 
         SafeVault_Logger::info('Sandbox: Starting dry-run verification', ['archive' => basename($archive_path)]);
 
-        $tmp = trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-sandbox-' . wp_generate_password(8, false);
-        if (!wp_mkdir_p($tmp)) {
-            $tmp = trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp/safevault-sandbox-' . wp_generate_password(8, false);
-            wp_mkdir_p($tmp);
+        $tmp = SafeVault_Activator::create_temp_dir('safevault-sandbox-');
+        if ($tmp === false) {
+            return ['success' => false, 'error' => __('Unable to create protected temporary directory.', 'safevault-cloud-backup-for-drime')];
         }
-        SafeVault_Activator::protect_dir($tmp);
 
         $target_zip = $archive_path;
         $header     = @file_get_contents($archive_path, false, null, 0, 4);
