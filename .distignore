@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.distignore
+.wordpress-org
+.DS_Store
+*.zip
+*.log
