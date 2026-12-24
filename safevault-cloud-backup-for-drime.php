@@ -24,7 +24,6 @@ define('SAFEVAULT_VERSION', '1.0.0');
 define('SAFEVAULT_FILE', __FILE__);
 define('SAFEVAULT_DIR', plugin_dir_path(__FILE__));
 define('SAFEVAULT_URL', plugin_dir_url(__FILE__));
-define('SAFEVAULT_STORAGE', WP_CONTENT_DIR . '/safevault-storage/');
 define('SAFEVAULT_BASENAME', plugin_basename(__FILE__));
 
 /**

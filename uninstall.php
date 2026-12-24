@@ -46,8 +46,11 @@ foreach ($safevault_options as $safevault_opt) {
 delete_transient('safevault_backup_running');
 wp_clear_scheduled_hook('safevault_cron');
 
-$safevault_dir = WP_CONTENT_DIR . '/safevault-storage/';
-if (is_dir($safevault_dir)) {
+$safevault_upload = wp_upload_dir(null, false);
+$safevault_dir    = !empty($safevault_upload['basedir'])
+    ? trailingslashit((string) $safevault_upload['basedir']) . 'safevault-cloud-backup-for-drime/'
+    : '';
+if ($safevault_dir !== '' && is_dir($safevault_dir)) {
     require_once ABSPATH . 'wp-admin/includes/file.php';
     if (WP_Filesystem()) {
         global $wp_filesystem;

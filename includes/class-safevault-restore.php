@@ -224,7 +224,9 @@ class SafeVault_Restore {
         global $wp_filesystem;
 
         $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
-        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $content_dir = SafeVault_Activator::get_content_dir();
+        $plugins_dir = trailingslashit(dirname(untrailingslashit(wp_normalize_path(plugin_dir_path(SAFEVAULT_FILE)))));
+        $themes_dir  = function_exists('get_theme_root') ? trailingslashit(wp_normalize_path((string) get_theme_root())) : '';
         $upload_info = wp_upload_dir(null, false);
         $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
         $exclude     = ['database.sql', 'manifest.json', 'wp-config.php'];
@@ -246,6 +248,16 @@ class SafeVault_Restore {
                 }
                 continue;
             }
+            if ($rel === '_safevault_themes') {
+                if ($themes_dir !== '') {
+                    wp_mkdir_p($themes_dir);
+                }
+                continue;
+            }
+            if ($rel === '_safevault_plugins') {
+                wp_mkdir_p($plugins_dir);
+                continue;
+            }
             if ($rel === '_safevault_content') {
                 wp_mkdir_p($content_dir);
                 continue;
@@ -253,10 +265,18 @@ class SafeVault_Restore {
 
             if (str_starts_with($rel, '_safevault_uploads/') && $uploads_dir !== '') {
                 $target = $uploads_dir . substr($rel, 19);
+            } elseif (str_starts_with($rel, '_safevault_themes/') && $themes_dir !== '') {
+                $target = $themes_dir . substr($rel, 18);
+            } elseif (str_starts_with($rel, '_safevault_plugins/')) {
+                $target = $plugins_dir . substr($rel, 19);
             } elseif (str_starts_with($rel, '_safevault_content/')) {
                 $target = $content_dir . substr($rel, 19);
             } elseif (str_starts_with($rel, 'wp-content/uploads/') && $uploads_dir !== '') {
                 $target = $uploads_dir . substr($rel, 19);
+            } elseif (str_starts_with($rel, 'wp-content/themes/') && $themes_dir !== '') {
+                $target = $themes_dir . substr($rel, 18);
+            } elseif (str_starts_with($rel, 'wp-content/plugins/')) {
+                $target = $plugins_dir . substr($rel, 19);
             } elseif (str_starts_with($rel, 'wp-content/')) {
                 $target = $content_dir . substr($rel, 11);
             } else {

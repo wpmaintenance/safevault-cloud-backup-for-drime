@@ -103,7 +103,7 @@ class SafeVault_Backup {
         $encrypt       = (bool) get_option('safevault_encrypt', 0);
 
         $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
-        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $content_dir = SafeVault_Activator::get_content_dir();
         $upload_info = wp_upload_dir(null, false);
         $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
 
@@ -120,7 +120,8 @@ class SafeVault_Backup {
         $exclude_files = array_unique(array_merge($exclude_files, [
             $content_dir . 'cache',
             $content_dir . 'upgrade',
-            rtrim(wp_normalize_path(SAFEVAULT_STORAGE), '/'),
+            rtrim(SafeVault_Activator::get_storage_dir(), '/'),
+            $content_dir . 'safevault-storage',
             $content_dir . 'drime-backups',
             $content_dir . 'drime-pro-storage',
         ]));
@@ -324,7 +325,9 @@ class SafeVault_Backup {
 
     private function add_files(ZipArchive $zip, array $exclude, string $tmp_dir = ''): int {
         $abs_root    = trailingslashit(wp_normalize_path(ABSPATH));
-        $content_dir = trailingslashit(wp_normalize_path(WP_CONTENT_DIR));
+        $content_dir = SafeVault_Activator::get_content_dir();
+        $plugins_dir = trailingslashit(dirname(untrailingslashit(wp_normalize_path(plugin_dir_path(SAFEVAULT_FILE)))));
+        $themes_dir  = function_exists('get_theme_root') ? trailingslashit(wp_normalize_path((string) get_theme_root())) : '';
         $upload_info = wp_upload_dir(null, false);
         $uploads_dir = !empty($upload_info['basedir']) ? trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) : '';
 
@@ -339,11 +342,18 @@ class SafeVault_Backup {
             $exclude_abs[] = rtrim(wp_normalize_path($tmp_dir), '/');
         }
 
-        // Map WordPress root, WP_CONTENT_DIR, and wp_upload_dir() separately so external content/uploads are always captured cleanly.
+        // Map WordPress core, content, themes, plugins, and uploads separately via public APIs so relocated directories are always captured cleanly.
+        $external_children = array_filter([$content_dir, $uploads_dir, $themes_dir, $plugins_dir]);
         $scan_roots = [
-            ['path' => $abs_root, 'prefix' => '', 'skip' => array_filter([$content_dir, $uploads_dir])],
-            ['path' => $content_dir, 'prefix' => '_safevault_content/', 'skip' => array_filter([$uploads_dir])],
+            ['path' => $abs_root, 'prefix' => '', 'skip' => $external_children],
+            ['path' => $content_dir, 'prefix' => '_safevault_content/', 'skip' => array_filter([$uploads_dir, $themes_dir, $plugins_dir])],
         ];
+        if ($themes_dir !== '' && is_dir($themes_dir)) {
+            $scan_roots[] = ['path' => $themes_dir, 'prefix' => '_safevault_themes/', 'skip' => []];
+        }
+        if ($plugins_dir !== '' && is_dir($plugins_dir)) {
+            $scan_roots[] = ['path' => $plugins_dir, 'prefix' => '_safevault_plugins/', 'skip' => []];
+        }
         if ($uploads_dir !== '' && is_dir($uploads_dir)) {
             $scan_roots[] = ['path' => $uploads_dir, 'prefix' => '_safevault_uploads/', 'skip' => []];
         }

@@ -22,8 +22,9 @@ class SafeVault_Logger {
                 update_option('safevault_log_dir_token', $token, false);
             }
 
-            $dir = trailingslashit(SAFEVAULT_STORAGE) . 'logs-' . $token . '/';
-            SafeVault_Activator::protect_dir(SAFEVAULT_STORAGE);
+            $storage = SafeVault_Activator::get_storage_dir();
+            $dir     = trailingslashit($storage) . 'logs-' . $token . '/';
+            SafeVault_Activator::protect_dir($storage);
             SafeVault_Activator::protect_dir($dir);
             self::$log_file = $dir . 'safevault-' . substr($token, 0, 12) . '.log';
         }

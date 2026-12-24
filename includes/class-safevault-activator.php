@@ -21,11 +21,36 @@ class SafeVault_Activator {
             );
         }
 
-        self::protect_dir(SAFEVAULT_STORAGE);
+        self::protect_dir(self::get_storage_dir());
 
         if (class_exists('SafeVault_Admin')) {
             SafeVault_Admin::reschedule_cron();
         }
+    }
+
+    /**
+     * Resolve plugin private storage directory inside WordPress uploads.
+     */
+    public static function get_storage_dir(): string {
+        $upload_info = wp_upload_dir(null, false);
+        if (!empty($upload_info['basedir'])) {
+            return trailingslashit(wp_normalize_path((string) $upload_info['basedir'])) . 'safevault-cloud-backup-for-drime/';
+        }
+        return trailingslashit(wp_normalize_path(get_temp_dir())) . 'safevault-cloud-backup-for-drime/';
+    }
+
+    /**
+     * Resolve content base directory via public WordPress APIs without using internal constants.
+     */
+    public static function get_content_dir(): string {
+        if (function_exists('get_theme_root')) {
+            $theme_root = wp_normalize_path((string) get_theme_root());
+            if ($theme_root !== '') {
+                return trailingslashit(dirname(untrailingslashit($theme_root)));
+            }
+        }
+        $plugins_parent = dirname(untrailingslashit(wp_normalize_path(plugin_dir_path(SAFEVAULT_FILE))));
+        return trailingslashit(dirname($plugins_parent));
     }
 
     /**
@@ -93,7 +118,7 @@ class SafeVault_Activator {
         $token = bin2hex(random_bytes(16));
         $candidates = [
             trailingslashit(wp_normalize_path(get_temp_dir())) . $prefix . $token,
-            trailingslashit(wp_normalize_path(SAFEVAULT_STORAGE)) . 'tmp-' . $token . '/' . $prefix . substr($token, 0, 12),
+            trailingslashit(self::get_storage_dir()) . 'tmp-' . $token . '/' . $prefix . substr($token, 0, 12),
         ];
 
         foreach ($candidates as $candidate) {
